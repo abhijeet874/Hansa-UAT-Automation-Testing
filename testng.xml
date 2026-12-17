@@ -7,6 +7,8 @@
             <class name="hansa.tests.ScreeningCallStageTest" />
             <class name="hansa.tests.InterviewStageTest" />
             <class name="hansa.tests.TaskStageTest" />
+            <class name="hansa.tests.CandidateVerificationStageTest" />
+            <class name="hansa.tests.OfferRolloutStageTest" />
         </classes>
     </test>
 </suite>

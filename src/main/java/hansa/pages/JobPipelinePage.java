@@ -97,6 +97,30 @@ public class JobPipelinePage extends BasePage {
         click(stageSave);
     }
 
+    public void addCandidateVerificationStage(String name, String formTemplate) {
+        chooseStageType("Candidate Verification");
+        type(stageName, name);
+        choose("Who will collect the details from the candidate", "Me");
+        click(By.xpath("//button[normalize-space()='Select Template']"));
+        click(By.xpath("(//*[normalize-space()='" + formTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Form']"));
+        choose("Who will review the submitted documents", "Me");
+        choose("Who will qualify the candidate for the next round", "Me");
+        click(stageSave);
+    }
+
+    public void addOfferRolloutStage(String name, String formTemplate) {
+        chooseStageType("Offer Rollout");
+        type(stageName, name);
+        choose("Who sends the offer letter", "Me");
+        click(By.xpath("//button[normalize-space()='Select Template']"));
+        click(By.xpath("(//*[normalize-space()='" + formTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Form']"));
+        choose("Who will review the signed offer letter", "Me");
+        choose("Who will mark the candidate as hired", "Me");
+        click(stageSave);
+    }
+
     public boolean isStageListed(String name) {
         return isPresent(By.xpath("//*[normalize-space()='" + name + "']"), 15);
     }
