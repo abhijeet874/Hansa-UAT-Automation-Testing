@@ -1,0 +1,7 @@
+target/
+reports/
+src/test/resources/config/*.properties
+!src/test/resources/config/*.properties.example
+.idea/
+.vscode/
+*.iml

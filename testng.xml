@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HansaProdSuite">
+    <test name="SignIn">
+        <classes>
+            <class name="hansa.tests.SignInTest" />
+            <class name="hansa.tests.JobCreationTest" />
+            <class name="hansa.tests.ScreeningCallStageTest" />
+            <class name="hansa.tests.InterviewStageTest" />
+            <class name="hansa.tests.TaskStageTest" />
+        </classes>
+    </test>
+</suite>

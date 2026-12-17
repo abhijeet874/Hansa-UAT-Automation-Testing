@@ -1,0 +1,107 @@
+package hansa.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class JobPipelinePage extends BasePage {
+
+    private final By addStage = By.xpath("//*[normalize-space()='Add your First Stage' or normalize-space()='Add Stage']");
+    private final By stageName = By.cssSelector("input[placeholder='Enter Stage Name']");
+    private final By stageSave = By.id("job-creation-stage-save-btn");
+    private final By aceScoreChip = By.xpath("//button[normalize-space()='ACE Score']");
+    private final By operatorDropdown = By.xpath("//*[normalize-space()='ACE Score']/following::*[@role='combobox'][1]");
+    private final By thresholdInput = By.cssSelector("input[placeholder='Enter']");
+    private final By saveAndContinue = By.xpath("//button[normalize-space()='Save & Continue']");
+
+    public JobPipelinePage(WebDriver driver) {
+        super(driver);
+    }
+
+    private void chooseStageType(String type) {
+        click(addStage);
+        click(By.xpath("//button[normalize-space()='" + type + "']"));
+    }
+
+    private void choose(String question, String option) {
+        click(By.xpath("//label[contains(normalize-space(.),'" + question + "')]/following::*[normalize-space()='" + option + "'][1]"));
+    }
+
+    public void addShortlistingStage(String name, int aceScoreAbove) {
+        chooseStageType("Shortlisting");
+        type(stageName, name);
+        choose("Who will be shortlisting", "Hansa");
+        click(aceScoreChip);
+        selectFromDropdown(operatorDropdown, "Is greater than");
+        type(thresholdInput, String.valueOf(aceScoreAbove));
+        click(stageSave);
+    }
+
+    public void addScreeningCallStage(String name) {
+        chooseStageType("Screening Call");
+        type(stageName, name);
+        choose("Who will screen the candidate on call", "Hansa");
+        choose("retry calling a candidate", "3 Times");
+        choose("gap between each retry", "1 Hour");
+        choose("does not answer the call", "Reject the candidate");
+        choose("Who will qualify the candidate for the next round", "Hansa");
+        click(stageSave);
+    }
+
+    public void addInterviewStage(String name) {
+        chooseStageType("Interview");
+        type(stageName, name);
+        choose("Who will schedule the interview", "Me");
+        chooseInterviewTail();
+        click(stageSave);
+    }
+
+    public void addHansaScheduledInterviewStage(String name, String[] retryTimes, String[] reminderTimes) {
+        chooseStageType("Interview");
+        type(stageName, name);
+        choose("Who will schedule the interview", "Hansa");
+        choose("Which communication channel should Hansa use", "Call");
+        choose("try reaching out the candidate", "3 Times");
+        choose("does not book the interview", "Reject the candidate");
+        choose("remind the candidate", "3 Times");
+        for (int i = 0; i < retryTimes.length; i++) {
+            enterTime(i + 1, retryTimes[i]);
+        }
+        for (int i = 0; i < reminderTimes.length; i++) {
+            enterTime(retryTimes.length + i + 1, reminderTimes[i]);
+        }
+        chooseInterviewTail();
+        click(stageSave);
+    }
+
+    private void chooseInterviewTail() {
+        choose("Who will conduct the Interview", "Me");
+        choose("How long will the interview be", "30 Minutes");
+        choose("Who will qualify the candidate for the next round", "Me");
+    }
+
+    private void enterTime(int position, String value) {
+        By field = By.xpath("(//input[@placeholder='Enter'])[" + position + "]");
+        type(field, value);
+        click(By.xpath("(//input[@placeholder='Enter'])[" + position + "]/following::li[1]"));
+    }
+
+    public void addTaskStage(String name, String formTemplate) {
+        chooseStageType("Task");
+        type(stageName, name);
+        choose("Who will send the task to the candidate", "Me");
+        click(By.xpath("//button[normalize-space()='Select Template']"));
+        click(By.xpath("(//*[normalize-space()='" + formTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Form']"));
+        choose("Who will review the submitted task", "Me");
+        choose("Who will qualify the candidate for the next round", "Me");
+        click(stageSave);
+    }
+
+    public boolean isStageListed(String name) {
+        return isPresent(By.xpath("//*[normalize-space()='" + name + "']"), 15);
+    }
+
+    public void saveAndContinue() {
+        click(saveAndContinue);
+    }
+}
