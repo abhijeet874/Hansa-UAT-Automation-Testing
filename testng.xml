@@ -9,6 +9,10 @@
             <class name="hansa.tests.TaskStageTest" />
             <class name="hansa.tests.CandidateVerificationStageTest" />
             <class name="hansa.tests.OfferRolloutStageTest" />
+            <class name="hansa.tests.DefaultStagesTest" />
+            <class name="hansa.tests.EmailTaskOutreachTest" />
+            <class name="hansa.tests.EmailVerificationOutreachTest" />
+            <class name="hansa.tests.EmailOfferRolloutOutreachTest" />
         </classes>
     </test>
 </suite>

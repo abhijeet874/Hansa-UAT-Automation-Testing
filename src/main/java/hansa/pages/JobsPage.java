@@ -37,6 +37,10 @@ public class JobsPage extends BasePage {
         return isPresent(By.xpath("//*[normalize-space()='" + title + "']/following::*[normalize-space()='Opened'][1]"), 10);
     }
 
+    public void openApplications() {
+        click(By.xpath("//button[starts-with(normalize-space(.),'View Applications')]"));
+    }
+
     public boolean isJobListedAsDraft(String title) {
         click(tab("Draft"));
         return isPresent(card(title), 20);

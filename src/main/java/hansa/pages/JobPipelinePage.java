@@ -121,6 +121,78 @@ public class JobPipelinePage extends BasePage {
         click(stageSave);
     }
 
+    public void addEmailTaskStage(String name, String emailTemplate, String formTemplate, String[] reminderTimes) {
+        chooseStageType("Task");
+        type(stageName, name);
+        choose("Who will send the task to the candidate", "Hansa");
+        choose("Which communication channel should Hansa use to share the task", "Email");
+        click(By.xpath("(//button[normalize-space()='Select Template'])[1]"));
+        click(By.xpath("(//*[normalize-space()='" + emailTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Template']"));
+        click(By.xpath("//*[contains(text(),'add an attachment')]/following::*[normalize-space()='No'][1]"));
+        click(By.xpath("(//button[normalize-space()='Select Template'])[1]"));
+        click(By.xpath("(//*[normalize-space()='" + formTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Form']"));
+        choose("deadline for task submission", "24 Hours");
+        choose("not submitted by the deadline", "Reject the candidate");
+        choose("How many reminders should Hansa send", "3 Times");
+        for (int i = 0; i < reminderTimes.length; i++) {
+            enterTime(i + 1, reminderTimes[i]);
+            click(By.xpath("(//*[normalize-space()='Time after sharing task']/following::input[@type='radio'])[" + (2 * (i + 1)) + "]"));
+        }
+        choose("Who will review the submitted task", "Me");
+        choose("Who will qualify the candidate for the next round", "Me");
+        click(stageSave);
+    }
+
+    public void addEmailVerificationStage(String name, String formTemplate, String emailTemplate, String[] reminderTimes) {
+        chooseStageType("Candidate Verification");
+        type(stageName, name);
+        choose("Who will collect the details from the candidate", "Hansa");
+        click(By.xpath("(//button[normalize-space()='Select Template'])[1]"));
+        click(By.xpath("(//*[normalize-space()='" + formTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Form']"));
+        click(By.xpath("(//button[normalize-space()='Select Template'])[1]"));
+        click(By.xpath("(//*[normalize-space()='" + emailTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Template']"));
+        click(By.xpath("//*[contains(text(),'add an attachment')]/following::*[normalize-space()='No'][1]"));
+        choose("deadline for submission of details", "24 Hours");
+        choose("still not submitted by the deadline", "Reject the candidate");
+        choose("How many reminders should Hansa send", "3 Times");
+        for (int i = 0; i < reminderTimes.length; i++) {
+            enterTime(i + 1, reminderTimes[i]);
+            click(By.xpath("(//*[normalize-space()='Time after sharing form']/following::input[@type='radio'])[" + (2 * (i + 1)) + "]"));
+        }
+        choose("Who will review the submitted documents", "Me");
+        choose("Who will qualify the candidate for the next round", "Me");
+        click(stageSave);
+    }
+
+    public void addEmailOfferRolloutStage(String name, String formTemplate, String emailTemplate, String[] reminderTimes) {
+        chooseStageType("Offer Rollout");
+        type(stageName, name);
+        choose("Who sends the offer letter to the candidate", "Hansa");
+        click(By.xpath("(//button[normalize-space()='Select Template'])[1]"));
+        click(By.xpath("(//*[normalize-space()='" + formTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Form']"));
+        click(By.xpath("(//button[normalize-space()='Select Template'])[1]"));
+        click(By.xpath("(//*[normalize-space()='" + emailTemplate + "'])[1]"));
+        click(By.xpath("//button[normalize-space()='Use Template']"));
+        click(By.xpath("//*[contains(text(),'add an attachment')]/following::*[normalize-space()='No'][1]"));
+        choose("responsible for uploading", "Me");
+        choose("deadline for signed offer letter submission", "24 Hours");
+        choose("signed offer letter is still not submitted", "Reject the candidate");
+        choose("How many reminders should Hansa send", "3 Times");
+        for (int i = 0; i < reminderTimes.length; i++) {
+            enterTime(i + 1, reminderTimes[i]);
+            click(By.xpath("(//*[normalize-space()='Time after sharing offer letter']/following::input[@type='radio'])[" + (2 * (i + 1)) + "]"));
+        }
+        choose("Who will review the signed offer letter", "Me");
+        choose("Who will mark the candidate as hired", "Me");
+        choose("feedback mandatory", "No");
+        click(stageSave);
+    }
+
     public boolean isStageListed(String name) {
         return isPresent(By.xpath("//*[normalize-space()='" + name + "']"), 15);
     }
