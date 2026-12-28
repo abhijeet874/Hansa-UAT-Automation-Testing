@@ -45,4 +45,9 @@ public class JobsPage extends BasePage {
         click(tab("Draft"));
         return isPresent(card(title), 20);
     }
+
+    public boolean isJobListedAsOpen(String title) {
+        click(tab("Open"));
+        return isPresent(card(title), 10);
+    }
 }

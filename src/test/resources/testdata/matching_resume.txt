@@ -1,0 +1,19 @@
+Test Candidate
+QA Automation Engineer, Gurugram
+
+Summary
+QA Automation Engineer with 4 years of experience designing and maintaining automated tests for web applications.
+
+Experience
+QA Automation Engineer, Sample Software Pvt Ltd, 2022 to 2026
+- Designed test plans and test scenarios from product requirements.
+- Built and maintained a Selenium WebDriver and TestNG framework in Java using the Page Object Model.
+- Performed regression, functional, integration and API testing.
+- Logged, tracked and verified defects in Jira and worked with developers to resolve them.
+- Ran the automated suite in a Jenkins CI/CD pipeline and reported the results to the team.
+
+Skills
+Java, Selenium WebDriver, TestNG, Maven, Page Object Model, API testing, Postman, SQL, Git, Jenkins, Jira, Agile
+
+Education
+B.Tech in Computer Science, 2022

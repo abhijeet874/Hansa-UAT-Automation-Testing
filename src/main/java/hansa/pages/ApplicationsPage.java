@@ -1,9 +1,13 @@
 package hansa.pages;
 
 import java.io.File;
+import java.time.Duration;
+import java.time.Instant;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class ApplicationsPage extends BasePage {
 
@@ -20,6 +24,9 @@ public class ApplicationsPage extends BasePage {
     private final By delete = By.xpath("//*[@role='menuitem'][normalize-space()='Delete']");
     private final By confirm = By.xpath("//button[normalize-space()='Confirm']");
     private final By confirmDelete = By.xpath("//button[normalize-space()='Yes, Delete']");
+
+    private final By uploadResumes = By.xpath("(//*[normalize-space()='Upload Resumes'])[last()]");
+    private final By uploadProgress = By.xpath("//*[contains(normalize-space(text()),'% Uploaded')]");
 
     private String listUrl;
 
@@ -57,6 +64,36 @@ public class ApplicationsPage extends BasePage {
         driver.findElement(resumeInput).sendKeys(resume.getAbsolutePath());
         pause();
         click(save);
+    }
+
+    public void uploadResume(File resume) {
+        listUrl = driver.getCurrentUrl();
+        click(uploadResumes);
+        driver.findElement(resumeInput).sendKeys(resume.getAbsolutePath());
+        if (isPresent(uploadProgress, 15)) {
+            new WebDriverWait(driver, Duration.ofMinutes(2))
+                    .until(ExpectedConditions.invisibilityOfElementLocated(uploadProgress));
+        }
+    }
+
+    public boolean reachesStage(String stage, String email, Duration limit) {
+        Instant deadline = Instant.now().plus(limit);
+        while (Instant.now().isBefore(deadline)) {
+            driver.get(listUrl);
+            if (isCounted(stage)) {
+                openStage(stage);
+                return isPresent(candidateRow(email), 20);
+            }
+        }
+        return false;
+    }
+
+    private boolean isCounted(String stage) {
+        try {
+            return new WebDriverWait(driver, Duration.ofSeconds(20)).until(d -> stageCount(stage) == 1);
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     public boolean isCandidateListed(String name) {

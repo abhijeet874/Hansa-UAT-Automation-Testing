@@ -40,8 +40,12 @@ public abstract class BasePage {
     }
 
     protected void selectFromDropdown(By trigger, String optionText) {
+        By option = By.xpath("//*[@role='option'][normalize-space()='" + optionText + "']");
         click(trigger);
-        click(By.xpath("//*[@role='option'][normalize-space()='" + optionText + "']"));
+        if (!isPresent(option, 5)) {
+            click(trigger);
+        }
+        click(option);
     }
 
     protected boolean isPresent(By locator, int seconds) {

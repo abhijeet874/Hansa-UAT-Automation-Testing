@@ -39,7 +39,7 @@ Layout:
 - `src/main/java/hansa/config`: environment configuration loader.
 - `src/main/java/hansa/base`: shared test lifecycle (driver start, teardown).
 - `src/main/java/hansa/pages`: one page object per screen or step; no assertions inside pages.
-- `src/test/java/hansa/tests`: one test class per feature or pipeline stage, plus a shared flow helper.
+- `src/test/java/hansa/tests`: one test class per module and one test method per test case, plus a shared base class and flow helper.
 - `src/test/resources/testdata`: test data kept apart from code.
 - `src/test/resources/config`: per-environment configuration.
 - `testng.xml`: suite definition.

@@ -9,14 +9,18 @@ import java.util.logging.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 
 public abstract class BaseTest {
 
     protected WebDriver driver;
 
-    @BeforeClass
+    public WebDriver driver() {
+        return driver;
+    }
+
+    @BeforeMethod
     public void setUp() {
         Logger.getLogger("org.openqa.selenium").setLevel(Level.OFF);
         ChromeOptions options = new ChromeOptions();
@@ -26,7 +30,7 @@ public abstract class BaseTest {
         driver.get(Config.get("app.baseUrl"));
     }
 
-    @AfterClass(alwaysRun = true)
+    @AfterMethod(alwaysRun = true)
     public void tearDown() throws InterruptedException {
         Thread.sleep(3000);
         if (driver != null) {
